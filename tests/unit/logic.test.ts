@@ -55,6 +55,11 @@ describe("Weather", () => { // API code
     await expect(getWeather("Lagos", control.signal, net, 0)).rejects.toThrow(); // It fails
     expect(net).toHaveBeenCalledTimes(1); // And doesn't try again
   }); // End of test
+  it("gives up on a service that never answers", async () => { // Frozen network
+    const net = vi.fn((_: unknown, o?: RequestInit) => new Promise<Response>((_ok, fail) => o!.signal!.addEventListener("abort", () => fail(o!.signal!.reason)))); // Waits until it is stopped
+    await expect(getWeather("Enugu", new AbortController().signal, net as typeof fetch, 0, 5)).rejects.toThrow("took too long"); // A clear message
+    expect(net).toHaveBeenCalledTimes(3); // After three tries
+  }); // End of test
 }); // End of Weather
 
 it("gives black on white the full contrast of 21", () => { expect(contrast("#000000", "#ffffff")).toBeCloseTo(21); expect(contrast("rgb(255, 255, 255)", "#ffffff")).toBe(1); }); // Design system

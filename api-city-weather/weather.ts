@@ -16,20 +16,21 @@ export function parse(raw: unknown): Forecast { // Never trust data from outside
 } // End of parse
 
 const saved = new Map<City, { at: number; data: Forecast }>(); // Answers kept while the page is open
-export async function getWeather(city: City, signal: AbortSignal, fetcher: typeof fetch = fetch, wait = 600): Promise<Forecast> { // Asks the weather service
+export async function getWeather(city: City, signal: AbortSignal, fetcher: typeof fetch = fetch, wait = 600, limit = 20000): Promise<Forecast> { // Asks the weather service
   const hit = saved.get(city); // Asked recently?
   if (hit && Date.now() - hit.at < 600000) return hit.data; // Reuse answers under ten minutes old
   const [lat, lon] = cities[city]; // Where the city is
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Africa%2FLagos&forecast_days=5`; // The request
   for (let attempt = 1; ; attempt++) { // Try up to three times
     try { // Something may go wrong
-      const res = await fetcher(url, { signal }); // Send it; signal lets us cancel
+      const res = await fetcher(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(limit)]) }); // Send it; stop if the city changes or twenty seconds pass
       if (!res.ok) throw new Error(`The weather service answered with error ${res.status}.`); // Bad answers count as failures
       const data = parse(await res.json()); // Check the answer
       saved.set(city, { at: Date.now(), data }); // Keep it for later
       return data; // Hand it back
     } catch (error) { // It failed
-      if (signal.aborted || attempt === 3) throw error; // Cancelled, or out of tries
+      if (signal.aborted) throw error; // The city changed, so stop
+      if (attempt === 3) throw (error as Error).name === "TimeoutError" ? new Error("The weather service took too long to answer.") : error; // Out of tries, so explain why
       await new Promise((done) => setTimeout(done, wait * attempt)); // Wait a little longer each time
     } // End of failure
   } // End of tries
