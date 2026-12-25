@@ -1,0 +1,13 @@
+export type Project = { slug: string; skill: string; title: string; about: string }; // What we store about each project
+export const projects: Project[] = [ // The list used by the home page and the AI search
+  { slug: "react-ajo-planner", skill: "React", title: "Ajo savings circle planner", about: "Plan who collects the money in a group savings circle and tick off who has paid. State lives in a reducer and is saved on the device." }, // 1
+  { slug: "typescript-cgpa-planner", skill: "TypeScript", title: "CGPA planner", about: "Work out a student's grade average and the marks needed to reach a target. Strict types stop grades that don't exist on the chosen scale." }, // 2
+  { slug: "javascript-study-timer", skill: "JavaScript, HTML and CSS", title: "Study timer", about: "A focus timer with study and rest sessions, made without a framework. The layout responds to its own container and the clock stays right in background tabs." }, // 3
+  { slug: "api-city-weather", skill: "Working with APIs", title: "City weather", about: "Live forecasts for Nigerian cities. It retries when the internet connection is poor, cancels old requests, checks the data and remembers recent answers." }, // 4
+  { slug: "nextjs-law-terms", skill: "Next.js", title: "Law terms in plain English", about: "A small legal dictionary. Every term is its own page, built ahead of time so it opens quickly and search engines like Google can read it." }, // 5
+  { slug: "design-system", skill: "Design systems", title: "The design system", about: "Shared colours, spacing and components with light and dark mode. It measures its own colour contrast on the live page." }, // 6
+  { slug: "testing-job-tracker", skill: "Testing and CI/CD", title: "Job application tracker", about: "Keep track of job applications and their status. Automated unit and browser tests run on every push, and the site is published only when they pass." }, // 7
+  { slug: "performance-big-list", skill: "Performance", title: "50,000 rows, fast", about: "Search and scroll a huge table smoothly by drawing only the visible rows. The speed shown is measured in your own browser." }, // 8
+  { slug: "accessibility-booking", skill: "Accessibility", title: "Book a study room", about: "A booking form that works fully with a keyboard and a screen reader, for blind users and anyone who can't use a mouse." }, // 9
+  { slug: "ai-meaning-search", skill: "Building with AI", title: "Search by meaning", about: "An artificial intelligence model runs inside the browser and finds results by what you mean, not the exact words. Nothing you type leaves your device." }, // 10
+]; // End of the list

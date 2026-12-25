@@ -1,0 +1,12 @@
+.holder { container-type: inline-size; } /* Lets the children respond to this box, not the whole screen */
+.face, #settings { margin-bottom: var(--gap); } /* Space between the two parts when stacked */
+.face { display: grid; justify-items: center; gap: 0.75rem; } /* Centre the clock's parts */
+#mode, #clock { margin: 0; } /* Remove default gaps */
+#mode { font-weight: 600; } /* Make the mode clear */
+#clock { font-size: clamp(3.5rem, 20cqi, 7rem); line-height: 1; font-weight: 700; } /* The digits grow with the box */
+#bar { width: 100%; accent-color: var(--brand); } /* Full-width bar in the brand colour */
+.face.resting { background: var(--good-ground); } /* A calm colour while resting */
+@container (min-width: 40rem) { /* When the box is wide enough */
+  .face { float: left; width: 62%; } /* Clock on the left */
+  #settings { margin-left: calc(62% + var(--gap)); } /* Settings beside it */
+} /* End of wide layout */

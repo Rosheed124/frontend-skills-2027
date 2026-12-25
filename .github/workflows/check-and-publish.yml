@@ -1,0 +1,41 @@
+name: Check and publish # Name shown on GitHub
+on: # When this runs
+  push: # Every push
+    branches: [main] # To the main branch
+  pull_request: # And every pull request
+  workflow_dispatch: # And when someone presses "Run workflow"
+permissions: # What this file may do
+  contents: read # Read the code only
+jobs: # The work
+  check: # First job: tests
+    runs-on: ubuntu-latest # A fresh Linux computer
+    steps: # In this order
+      - uses: actions/checkout@v4 # Get the code
+      - uses: actions/setup-node@v4 # Get Node.js
+        with: { node-version: 24, cache: npm } # Version, with saved downloads
+      - run: npm ci && npm ci --prefix nextjs-law-terms # Install exact versions
+      - run: npm run typecheck # Look for type mistakes
+      - run: npm test # Unit tests
+      - run: npm run build # Build the whole site
+      - run: npx playwright install --with-deps chromium # Get a browser
+      - run: npm run e2e # Browser and accessibility tests
+  publish: # Second job: put it online
+    needs: check # Only when every check passed
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private # Only the main branch of a public repository
+    runs-on: ubuntu-latest # Another fresh computer
+    permissions: { contents: read, pages: write, id-token: write } # Needed for GitHub Pages
+    environment: # Where it goes
+      name: github-pages # GitHub's free hosting
+      url: ${{ steps.live.outputs.page_url }} # Show the live link
+    steps: # In this order
+      - uses: actions/checkout@v4 # Get the code
+      - uses: actions/setup-node@v4 # Get Node.js
+        with: { node-version: 24, cache: npm } # Same version as the tests
+      - run: npm ci && npm ci --prefix nextjs-law-terms # Install exact versions
+      - run: npm run build # Build again for the live address
+        env: # Settings for this step
+          SITE_BASE: /${{ github.event.repository.name }} # The live site sits in a folder named after the repository
+      - uses: actions/upload-pages-artifact@v3 # Pack the site
+        with: { path: dist } # From this folder
+      - id: live # Lets us read the link above
+        uses: actions/deploy-pages@v4 # Publish it

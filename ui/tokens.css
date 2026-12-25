@@ -1,0 +1,62 @@
+/* Design tokens: the one place where colours, spacing and type are decided. */
+:root { /* Values used when the device is in light mode */
+  color-scheme: light dark; /* Let the browser style its own controls for both modes */
+  --ground: #f6f4ee; /* Page background */
+  --surface: #ffffff; /* Card background */
+  --ink: #1c2420; /* Main text */
+  --soft: #55605a; /* Quieter text, still easy to read */
+  --line: #cfd3cc; /* Thin borders */
+  --brand: #0b6b4f; /* Main green, used for actions */
+  --on-brand: #ffffff; /* Text on top of the green */
+  --warn: #9a3412; /* Problems and warnings */
+  --good-ground: #dcefe6; /* Pale green behind good news */
+  --warn-ground: #fbe6dc; /* Pale orange behind warnings */
+  --gap: 1rem; /* Standard space between things */
+  --round: 0.5rem; /* Standard corner radius */
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; /* Fast fonts already on the device */
+} /* End of light values */
+@media (prefers-color-scheme: dark) { /* Values used when the device is in dark mode */
+  :root { /* Replace only the colours */
+    --ground: #121714; /* Dark page background */
+    --surface: #1b221e; /* Dark card background */
+    --ink: #edf1ee; /* Light text */
+    --soft: #aeb9b2; /* Quieter light text */
+    --line: #3a453f; /* Darker border */
+    --brand: #6fd3ae; /* Lighter green so it stands out */
+    --on-brand: #0c1a14; /* Dark text on the light green */
+    --warn: #ffb08a; /* Lighter orange */
+    --good-ground: #1d3a2e; /* Dark green behind good news */
+    --warn-ground: #43281b; /* Dark orange behind warnings */
+  } /* End of dark colours */
+} /* End of dark mode */
+* { box-sizing: border-box; } /* Count padding inside each width, so layouts add up */
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 var(--font); } /* Page basics */
+main, .top { width: min(100% - 2rem, 62rem); margin-inline: auto; } /* Centre content with space at the edges */
+main { padding-block: 1rem 4rem; } /* Room above and below */
+.top { padding-block: 1rem 0; } /* Space above the back link */
+h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.15; margin: 0.5rem 0; text-wrap: balance; } /* Title that grows with the screen */
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; } /* Section titles */
+a { color: var(--brand); } /* Links use the brand green */
+.lead { color: var(--soft); max-width: 60ch; margin-top: 0; } /* Short intro under a title */
+.row { display: flex; flex-wrap: wrap; gap: var(--gap); align-items: end; } /* Items side by side, wrapping on phones */
+.stack { display: grid; gap: var(--gap); } /* Items in a column with even gaps */
+.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); } /* Cards that fit themselves */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--round); padding: 1rem; } /* A plain box */
+.btn { font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0.4rem 1rem; border-radius: var(--round); border: 1px solid var(--brand); cursor: pointer; } /* Buttons big enough for a thumb */
+.btn-main { background: var(--brand); color: var(--on-brand); } /* The most important action */
+.btn-quiet { background: transparent; color: var(--brand); } /* Less important actions */
+.btn:disabled { opacity: 0.55; cursor: not-allowed; } /* Show that a button cannot be used yet */
+.field { display: grid; gap: 0.25rem; flex: 1 1 11rem; } /* A label above its input */
+.field label { font-weight: 600; } /* Labels stand out */
+.field input, .field select { font: inherit; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; color: var(--ink); background: var(--surface); border: 1px solid var(--soft); border-radius: var(--round); } /* Inputs */
+.hint { color: var(--soft); font-size: 0.9rem; } /* Help text */
+.error { color: var(--warn); font-weight: 600; } /* Error text */
+.note { padding: 0.7rem 1rem; border-radius: var(--round); margin: 0; } /* A message strip */
+.note-good { background: var(--good-ground); } /* Good news */
+.note-warn { background: var(--warn-ground); } /* Bad news */
+.scroll { overflow-x: auto; } /* Let wide tables scroll inside their own box */
+table { border-collapse: collapse; width: 100%; } /* Tidy tables */
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); } /* Table spacing */
+.num { font-variant-numeric: tabular-nums; } /* Keep digits lined up */
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; } /* Clear ring for keyboard users */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } } /* Respect people who dislike motion */
